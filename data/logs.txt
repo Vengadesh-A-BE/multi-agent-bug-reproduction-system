@@ -1,0 +1,12 @@
+[2026-04-10 10:15:32] INFO: Starting transaction processing loop.
+[2026-04-10 10:15:35] INFO: Processing transaction for user_id: 1042, payload: {"user_id": 1042, "amount": 50.0}
+[2026-04-10 10:15:35] SUCCESS: Transaction 1042 processed successfully.
+[2026-04-10 10:16:01] INFO: Processing transaction for user_id: 1043, payload: {"user_id": 1043, "amount": null}
+[2026-04-10 10:16:01] ERROR: Unhandled exception during transaction processing.
+Traceback (most recent call last):
+  File "/app/main.py", line 42, in run_pipeline
+    result = process_transaction(payload)
+  File "/app/payments.py", line 15, in process_transaction
+    amount_float = float(data.get("amount"))
+TypeError: float() argument must be a string or a real number, not 'NoneType'
+[2026-04-10 10:16:02] CRITICAL: Pipeline aborted due to unexpected error.

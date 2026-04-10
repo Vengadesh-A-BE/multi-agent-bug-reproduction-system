@@ -1,0 +1,8 @@
+{
+  "title": "Crash in process_transaction when amount is missing",
+  "description": "The transaction processing pipeline is crashing intermittently. It seems to happen when the incoming payment payload is missing the 'amount' field.",
+  "expected_behavior": "The system should gracefully reject the transaction with a validation error (e.g., raise ValueError('Invalid amount')) instead of crashing with a hard TypeError.",
+  "actual_behavior": "The system crashes with a TypeError: float() argument must be a string or a real number, not 'NoneType'.",
+  "environment": "Python 3.10, Ubuntu 22.04",
+  "reproduction_hints": "Try passing a dictionary with 'user_id' but a null or missing 'amount' to the process_transaction function."
+}
